@@ -23,6 +23,7 @@ ns.Core.AddLocale("enUS", {
   ["Idle fade out of combat"] = true,
   ["Infusions"] = true,
   ["LIGHT SPEED!"] = true,
+  ["LOST"] = true,
   ["Learn mode"] = true,
   ["Learn mode has nothing recorded yet."] = true,
   ["Locked"] = true,

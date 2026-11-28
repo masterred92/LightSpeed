@@ -9,7 +9,7 @@ Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a 
 - Every Holy Light is counted as **fast** (cast on an Infusion) or normal. Holy Shocks and Flashes of Light are counted too, with how many it took per Infusion.
 - **Wasted** Infusions: a new crit landing on one you hadn't used (overwritten), and Infusions that run out.
 - After combat: Holy Light's share of your healing and its average heal, with Flash of Light and Holy Shock, from Blizzard's own meter.
-- When the client hides the buff in combat, Light Speed tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen.
+- When the client hides the buff in combat, Light Speed tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
 
 Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
 
@@ -22,7 +22,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Fight and session counts, saved between sessions (`KennyLightSpeedDB`)
 - Finds its own spell IDs: on the first proc it matches the real buff or cast by name and behaviour and saves it, so nothing needs setting up
 - Idle fade, compact strip, click-through when locked, right-click quick menu
-- Blizzard sounds and textures only
+- The box icon is original art made for this addon by Kenny's team. Sounds and the in-game frame textures are Blizzard's.
 
 ## Slash commands
 - `/lspeed` (or `/lightspeed`): help

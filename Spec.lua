@@ -5,7 +5,8 @@
 -- 1.60.1.71037): the cast-time buff is 437063 (15 sec, one charge, -1 sec; 53672 is the old
 -- Wrath-era buff of the same name and does not apply here). Holy Light ranks 635, 639, 647, 1026, 1042, 3472,
 -- 10328, 10329, 19968, 19980-19982, 25292, 1313348-1313352; Flash of Light 19750, 19939-19943, 19993, 412020,
--- 1313342-1313346; Holy Shock 20473, 20929, 20930, 25902, 25903, 25911-25914, 1311606.
+-- 1313342-1313346; Holy Shock 20473, 20929, 20930, 25902, 25903, 25911-25914, 1311606 (cast), plus meter-only
+-- damage and heal parts 1311604 and 1311605.
 --
 -- What it counts: Infusions gained, fast Holy Lights cast on one, Infusions lost (ran out after 15 sec, or a new crit
 -- landed on one you hadn't used), and how many Holy Shocks and Flashes of Light it took per Infusion. After combat:
@@ -30,7 +31,7 @@ S.meter = { type = "healing", main = "light", avgOf = "lights", mainName = L["Ho
   groups = { { key = "light", label = L["Holy Light"], ids = S.HOLY_LIGHT },
              { key = "flash", label = L["Flash"], ids = S.FLASH, show = true },
              { key = "shock", label = L["Shock"], ids = S.SHOCK, show = true } } }
-S.text = { up = L["INFUSION!"], spent = L["LIGHT SPEED!"], wasted = L["INFUSION LOST"], waiting = L["Waiting for Infusion of Light..."],
+S.text = { up = L["INFUSION!"], spent = L["LIGHT SPEED!"], wasted = L["INFUSION LOST"], wastedShort = L["LOST"], waiting = L["Waiting for Infusion of Light..."],
   gainedL = L["Infusions"], spentL = L["fast"], classOnly = L["this box only shows on a Paladin."],
   noLine = L["No Holy Light meter line: counting procs only."] }
 S.sounds = { light = 569383, holybolt = 569402, judgement = 568169 }
@@ -51,7 +52,8 @@ local FAST_MS = 400 -- rank 1 takes 500 ms off; anything this much shorter than 
 function S.OnCastStart(E, spellID, guid)
   if not isHL(E, spellID) then return end
   local ct = E.CastTime(spellID)
-  local base = E.NoteBase("light", ct)
+  E.NoteBase("light", ct)
+  local base = E.ExpectedBase("light")
   if E.mode == "aura" then pending[guid or "?"] = E.proc.up
   elseif ct and base then pending[guid or "?"] = ct <= base - FAST_MS end
 end
@@ -66,6 +68,8 @@ function S.OnCast(E, spellID, guid)
   if fast == nil and E.mode == "aura" then fast = E.proc.up end
   if fast then E.Spend(1) elseif fast == false then E.Bump("slowlights") end
 end
+
+function S.OnCastCancel(_, guid) pending[guid or "?"] = nil end
 
 function S.OnLogin(E) E.NoteBase("light", E.CastTime(635)) end
 
