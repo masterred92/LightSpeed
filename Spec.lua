@@ -2,7 +2,8 @@
 --
 -- Forever's talent (official Paladin deep dive; wowforeverbuilder, client text): Holy Shock and Flash of Light critical
 -- hits cut the cast time of your next Holy Light within 15 sec by 0.5/1.0 sec. Client data (wago.tools db2, build
--- 1.60.1.71037): the cast-time buff is 437063 (53672 on older data). Holy Light ranks 635, 639, 647, 1026, 1042, 3472,
+-- 1.60.1.71037): the cast-time buff is 437063 (15 sec, one charge, -1 sec; 53672 is the old
+-- Wrath-era buff of the same name and does not apply here). Holy Light ranks 635, 639, 647, 1026, 1042, 3472,
 -- 10328, 10329, 19968, 19980-19982, 25292, 1313348-1313352; Flash of Light 19750, 19939-19943, 19993, 412020,
 -- 1313342-1313346; Holy Shock 20473, 20929, 20930, 25902, 25903, 25911-25914, 1311606.
 --
@@ -21,8 +22,8 @@ S.slash = { "/lspeed", "/lightspeed" }
 S.frameIcon = "Interface\\Icons\\Spell_Holy_HolyBolt"
 S.HOLY_LIGHT = { 635, 639, 647, 1026, 1042, 3472, 10328, 10329, 19968, 19980, 19981, 19982, 25292, 1313348, 1313349, 1313350, 1313351, 1313352 }
 S.FLASH = { 19750, 19939, 19940, 19941, 19942, 19943, 19993, 412020, 1313342, 1313343, 1313344, 1313345, 1313346 }
-S.SHOCK = { 20473, 20929, 20930, 25902, 25903, 25911, 25912, 25913, 25914, 1311606 }
-S.proc = { auras = { 437063, 53672 }, max = 1, seconds = 15, overwrite = true }
+S.SHOCK = { 20473, 20929, 20930, 25902, 25903, 25911, 25912, 25913, 25914, 1311604, 1311605, 1311606 }
+S.proc = { auras = { 437063 }, auraNames = { ["Infusion of Light"] = true }, max = 1, seconds = 15, overwrite = true }
 S.speedMode = "speed"
 S.counters = { "lights", "slowlights", "shocks", "flashes" }
 S.meter = { type = "healing", main = "light", avgOf = "lights", mainName = L["Holy Light"],
@@ -41,11 +42,14 @@ local HL, FL, SH = {}, {}, {}
 for _, id in ipairs(S.HOLY_LIGHT) do HL[id] = true end
 for _, id in ipairs(S.FLASH) do FL[id] = true end
 for _, id in ipairs(S.SHOCK) do SH[id] = true end
+local function isHL(E, id) return HL[id] or E.Like(id, 635) end
+local function isFL(E, id) return FL[id] or E.Like(id, 19750) end
+local function isSH(E, id) return SH[id] or E.Like(id, 20473) end
 local pending = {}
 local FAST_MS = 400 -- rank 1 takes 500 ms off; anything this much shorter than normal was infused
 
 function S.OnCastStart(E, spellID, guid)
-  if not HL[spellID] then return end
+  if not isHL(E, spellID) then return end
   local ct = E.CastTime(spellID)
   local base = E.NoteBase("light", ct)
   if E.mode == "aura" then pending[guid or "?"] = E.proc.up
@@ -53,9 +57,9 @@ function S.OnCastStart(E, spellID, guid)
 end
 
 function S.OnCast(E, spellID, guid)
-  if FL[spellID] then E.Bump("flashes") return end
-  if SH[spellID] then E.Bump("shocks") return end
-  if not HL[spellID] then return end
+  if isFL(E, spellID) then E.Bump("flashes") return end
+  if isSH(E, spellID) then E.Bump("shocks") return end
+  if not isHL(E, spellID) then return end
   local fast = pending[guid or "?"]
   pending[guid or "?"] = nil
   E.Bump("lights")
