@@ -31,7 +31,7 @@ S.meter = { type = "healing", main = "light", avgOf = "lights", mainName = L["Ho
              { key = "flash", label = L["Flash"], ids = S.FLASH, show = true },
              { key = "shock", label = L["Shock"], ids = S.SHOCK, show = true } } }
 S.text = { up = L["INFUSION!"], spent = L["LIGHT SPEED!"], wasted = L["INFUSION LOST"], waiting = L["Waiting for Infusion of Light..."],
-  gainedL = L["Infusions"], spentL = L["fast Lights"], classOnly = L["this box only shows on a Paladin."],
+  gainedL = L["Infusions"], spentL = L["fast"], classOnly = L["this box only shows on a Paladin."],
   noLine = L["No Holy Light meter line: counting procs only."] }
 S.sounds = { light = 569383, holybolt = 569402, judgement = 568169 }
 S.theme = { frame = "E07BAA", title = "FFE6F2", accent = "FFF4C2", bg = { 0.06, 0.04, 0.05 }, sound = 569383, order = { 594, 267, 184 },

@@ -50,7 +50,7 @@ ns.Core.AddLocale("enUS", {
   ["client"] = true,
   ["compact mode:"] = true,
   ["expired"] = true,
-  ["fast Lights"] = true,
+  ["fast"] = true,
   ["for the commands."] = true,
   ["forget the auto-learned spell IDs"] = true,
   ["forgot the learned spell IDs; they are detected again on the next proc."] = true,
