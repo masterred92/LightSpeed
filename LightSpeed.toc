@@ -9,6 +9,7 @@
 ## X-Category: Combat
 ## X-Website: https://github.com/masterred92/LightSpeed
 ## X-Curse-Project-ID: 1837944
+## X-Wago-ID: 5NRgVl63
 
 Libs\KennyShared\Compat.lua
 Libs\KennyShared\Core.lua
