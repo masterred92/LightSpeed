@@ -1,0 +1,40 @@
+# Light Speed
+
+Infusion of Light counter for Holy Paladins: flashes INFUSION! after a Holy Shock or Flash of Light crit, counts fast Holy Lights, Infusions overwritten or expired, then Holy Light's healing share and average from the game's own meter.
+
+Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a Paladin; the colours and alert sound follow the talent tree you have the most points in.
+
+## How the numbers work
+- Holy Shock and Flash of Light crits cut the cast time of your next Holy Light within 15 seconds by 0.5/1.0 sec.
+- Every Holy Light is counted as **fast** (cast on an Infusion) or normal. Holy Shocks and Flashes of Light are counted too, with how many it took per Infusion.
+- **Wasted** Infusions: a new crit landing on one you hadn't used (overwritten), and Infusions that run out.
+- After combat: Holy Light's share of your healing and its average heal, with Flash of Light and Holy Shock, from Blizzard's own meter.
+- When the client hides the buff in combat, Light Speed tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen.
+
+Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
+
+## Features
+- INFUSION! flash with the seconds left
+- Fast and normal Holy Light tally
+- Holy Shocks and Flashes of Light per Infusion
+- Overwritten and expired Infusions counted as wasted
+- Holy Light healing share and average after every fight
+- Fight and session counts, saved between sessions (`KennyLightSpeedDB`)
+- Idle fade, compact strip, click-through when locked, right-click quick menu
+- Blizzard sounds and textures only
+
+## Slash commands
+- `/lspeed` (or `/lightspeed`): help
+- `/lspeed test`: 10-second preview of the proc look
+- `/lspeed lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/lspeed sound every|spend|record|off`, `/lspeed soundfile theme|<name>`
+- `/lspeed fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
+- `/lspeed meter`: what the damage meter shows for your last fight
+- `/lspeed learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/lspeed theme`, `debug`, `report`, `reset` (clears the session)
+
+## Development
+`tests/run.sh <path to wow-ui-source, forever branch>` runs `luac -p`, luacheck, the locale check, the mock-client tests and the checks against Blizzard's Forever API docs.
+
+## License
+MIT, see [LICENSE](LICENSE).

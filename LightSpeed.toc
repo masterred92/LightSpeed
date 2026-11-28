@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Light Speed
+## Notes: Infusion of Light counter for Holy Paladins: flashes INFUSION! after a Holy Shock or Flash of Light crit, counts fast Holy Lights, Infusions overwritten or expired, then Holy Light's healing share and average from the game's own meter. Blizzard sounds and textures only.
+## Author: Kenny
+## Version: 1.0.0
+## SavedVariables: KennyLightSpeedDB
+## X-License: MIT
+## IconTexture: Interface\AddOns\LightSpeed\media\icon
+## X-Category: Combat
+## X-Website: https://github.com/masterred92/LightSpeed
+
+Libs\KennyShared\Compat.lua
+Libs\KennyShared\Core.lua
+Libs\KennyShared\Hub.lua
+Locales\enUS.lua
+Spec.lua
+Engine.lua
+Frame.lua
