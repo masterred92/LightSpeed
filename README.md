@@ -1,4 +1,20 @@
-# Light Speed
+# Speed of Light
+
+[![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-Interface%2016001-C8A165?labelColor=141416) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
+
+**Track Infusion of Light and fast Holy Lights.**
+
+[Download on CurseForge](https://www.curseforge.com/wow/addons/speed-of-light) · [Explore MasterRed addons](https://github.com/masterred92)
+
+## Quick start
+
+1. Install the WoW: Forever version from CurseForge.
+2. Enable the addon at character selection and enter the game on the appropriate class.
+3. Type `/lspeed test` to preview the alert; see the slash commands below for configuration.
+
+The public project name is Speed of Light; the repository, existing slash commands and saved settings retain their original identifiers.
+
+## Overview
 
 Infusion of Light counter for Holy Paladins: flashes INFUSION! after a Holy Shock or Flash of Light crit, counts fast Holy Lights, Infusions overwritten or expired, then Holy Light's healing share and average from the game's own meter.
 
@@ -9,7 +25,7 @@ Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a 
 - Every Holy Light is counted as **fast** (cast on an Infusion) or normal. Holy Shocks and Flashes of Light are counted too, with how many it took per Infusion.
 - **Wasted** Infusions: a new crit landing on one you hadn't used (overwritten), and Infusions that run out.
 - After combat: Holy Light's share of your healing and its average heal, with Flash of Light and Holy Shock, from Blizzard's own meter.
-- When the client hides the buff in combat, Light Speed tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
+- When the client hides the buff in combat, Speed of Light tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
 
 Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
 
@@ -40,3 +56,11 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+## More from MasterRed
+
+- [Reckoning Checkoning](https://github.com/masterred92/ReckoningCheckoning)
+- [Nova Charge](https://github.com/masterred92/NovaCharge)
+- [Complete addon collection](https://github.com/masterred92)
+
+Independent project; not affiliated with Blizzard Entertainment.
