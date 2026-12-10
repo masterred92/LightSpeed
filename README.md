@@ -45,7 +45,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 ## Slash commands
 - `/lspeed` (or `/lightspeed`): help
 - `/lspeed test`: 10-second preview of the proc look
-- `/lspeed lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/lspeed lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size [w] [h]`, `show` / `hide`
 - `/lspeed sound every|spend|record|off`, `/lspeed soundfile theme|<name>`
 - `/lspeed fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/lspeed meter`: what the damage meter shows for your last fight
