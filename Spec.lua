@@ -1,4 +1,4 @@
--- Light Speed: Infusion of Light counter for Holy Paladins on WoW: Forever. Written from scratch (MIT).
+-- Speed of Light: Infusion of Light counter for Holy Paladins on WoW: Forever. Written from scratch (MIT).
 --
 -- Forever's talent (official Paladin deep dive; wowforeverbuilder, client text): Holy Shock and Flash of Light critical
 -- hits cut the cast time of your next Holy Light within 15 sec by 0.5/1.0 sec. Client data (wago.tools db2, build
@@ -17,7 +17,7 @@ local L = ns.Core.L
 local S = {}
 ns.SPEC = S
 
-S.id, S.title, S.class, S.specSkillLine = "LightSpeed", "Light Speed", "PALADIN", 594
+S.id, S.title, S.class, S.specSkillLine = "LightSpeed", "Speed of Light", "PALADIN", 594
 S.global, S.db = "KennyLightSpeed", "KennyLightSpeedDB"
 S.slash = { "/lspeed", "/lightspeed" }
 S.frameIcon = "Interface\\Icons\\Spell_Holy_HolyBolt"
@@ -31,7 +31,7 @@ S.meter = { type = "healing", main = "light", avgOf = "lights", mainName = L["Ho
   groups = { { key = "light", label = L["Holy Light"], ids = S.HOLY_LIGHT },
              { key = "flash", label = L["Flash"], ids = S.FLASH, show = true },
              { key = "shock", label = L["Shock"], ids = S.SHOCK, show = true } } }
-S.text = { up = L["INFUSION!"], spent = L["LIGHT SPEED!"], wasted = L["INFUSION LOST"], wastedShort = L["LOST"], waiting = L["Waiting for Infusion of Light..."],
+S.text = { up = L["INFUSION!"], spent = L["SPEED OF LIGHT!"], wasted = L["INFUSION LOST"], wastedShort = L["LOST"], waiting = L["Waiting for Infusion of Light..."],
   gainedL = L["Infusions"], spentL = L["fast"], classOnly = L["this box only shows on a Paladin."],
   noLine = L["No Holy Light meter line: counting procs only."] }
 S.sounds = { light = 569383, holybolt = 569402, judgement = 568169 }

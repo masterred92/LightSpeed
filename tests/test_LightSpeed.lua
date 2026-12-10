@@ -1,4 +1,4 @@
--- Light Speed: Infusions used on a fast Holy Light, lost to time or overwritten, feeders per Infusion, and the
+-- Speed of Light: Infusions used on a fast Holy Light, lost to time or overwritten, feeders per Infusion, and the
 -- cast-time read when the buff is hidden.
 package.path = "./tests/?.lua;" .. package.path
 local M = require("mock_wow")

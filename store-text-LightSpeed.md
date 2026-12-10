@@ -1,10 +1,10 @@
-# Light Speed: store text (CurseForge / Wago)
+# Speed of Light: store text (CurseForge / Wago)
 
 ## Summary (under 100 characters)
 Infusion of Light counter for Holy Paladins: fast Holy Lights, lost Infusions, share.
 
 ## Description
-**Light Speed** is a small Infusion of Light counter for Holy Paladins on WoW: Forever.
+**Speed of Light** is a small Infusion of Light counter for Holy Paladins on WoW: Forever.
 
 Infusion of Light counter for Holy Paladins: flashes INFUSION! after a Holy Shock or Flash of Light crit, counts fast Holy Lights, Infusions overwritten or expired, then Holy Light's healing share and average from the game's own meter.
 
@@ -13,7 +13,7 @@ Infusion of Light counter for Holy Paladins: flashes INFUSION! after a Holy Shoc
 - Every Holy Light is counted as **fast** (cast on an Infusion) or normal. Holy Shocks and Flashes of Light are counted too, with how many it took per Infusion.
 - **Wasted** Infusions: a new crit landing on one you hadn't used (overwritten), and Infusions that run out.
 - After combat: Holy Light's share of your healing and its average heal, with Flash of Light and Holy Shock, from Blizzard's own meter.
-- When the client hides the buff in combat, Light Speed tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
+- When the client hides the buff in combat, Speed of Light tells a fast Holy Light by its cast time (at least 0.4 sec under the normal one it learns from your own casts). Gains and wasted Infusions are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
 
 Nothing is guessed: damage and healing come from Blizzard's own meter after the fight, because the game keeps them secret during it.
 
